@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Plans - StockEasy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+                <a href="index.html" id="home-link">
+                <div class="logo-icon">💊</div>
+                <span class="brand-name">StockEasy</span></a>
+            </div>
+      <div class="nav-menu" id="nav-menu">
+         <a href="index.html" class="nav-link">Home</a>
+                <a href="stock.html" class="nav-link">Stock</a>
+                <a href="#" class="nav-link">Customer</a>
+                <a href="payment.html" class="nav-link">Payment</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="sales.html" class="nav-link">Sales</a>
+        <div class="nav-buttons">
+          <button onclick="logout()" class="btn-secondary">Logout</button>
+        </div>
+      </div>
+      <div class="mobile-menu-toggle" id="mobile-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top:100px;">
+    <div class="container">
+      <h1 class="dashboard-title">Your Subscription</h1>
+      <p style="color: var(--gray-600); margin-bottom:2rem;">Manage your current plan and upgrade anytime.</p>
+
+      <!-- Current Plan -->
+      <div class="card">
+        <h2 id="currentPlan">Current Plan: Free</h2>
+        <p id="daysLeft">Days Left: 20 Days</p>
+      </div>
+
+      <!-- Available Plans -->
+      <h2 style="margin-top:2rem;">Available Plans</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Basic</h3>
+          <p>₹199 / month</p>
+          <ul>
+            <li>✔ Track medicines</li>
+            <li>✔ Low stock alerts</li>
+            <li>✔ 5 users</li>
+          </ul>
+          <button class="btn-primary" onclick="upgradePlan('Basic', 30)">Upgrade</button>
+        </div>
+
+        <div class="card">
+          <h3>Pro</h3>
+          <p>₹499 / month</p>
+          <ul>
+            <li>✔ Everything in Basic</li>
+            <li>✔ Expiry tracking</li>
+            <li>✔ 20 users</li>
+          </ul>
+          <button class="btn-primary" onclick="upgradePlan('Pro', 30)">Upgrade</button>
+        </div>
+
+        <div class="card">
+          <h3>Enterprise</h3>
+          <p>₹999 / month</p>
+          <ul>
+            <li>✔ Everything in Pro</li>
+            <li>✔ Advanced reports</li>
+            <li>✔ Unlimited users</li>
+          </ul>
+          <button class="btn-primary" onclick="upgradePlan('Enterprise', 30)">Upgrade</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <br>
+<footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">💊</div>
+                        <span class="brand-name">StockEasy</span>
+                    </div>
+                    <p class="footer-description">Making medicine stock management simple and efficient for pharmacy owners.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="reports.html">Reports</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Company</h4>
+                        <a href="#about">About</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#support">Support</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Legal</h4>
+                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StockEasy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+  <script src="script.js"></script>
+</body>
+</html>
