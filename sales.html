@@ -1,274 +1,755 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales - StockEasy</title>
-    <meta name="description" content="Manage sales and generate bills with FEFO system">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <title>Sales & Multi-Item Billing | StockEasy</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Tailwind Configuration and Custom Styles (replaces styles.css) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-indigo': '#4f46e5', // Primary Blue/Indigo
+                        'accent-orange': '#f97316', // Primary Orange
+                        'success-color': '#10b981', // Green
+                        'error-color': '#ef4444',   // Red
+                        'gray-bg': '#f3ffef6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     <style>
-        .suggestions-list {
+        /* General Body and Layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .logo-icon {
+            color: #f97316;
+            margin-right: 0.5rem;
+        }
+
+        .nav-menu {
+            display: none;
+        }
+
+        /* Hide for mobile initially, managed by JS/Tailwind responsive classes */
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: #4b5563;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+
+        /* Form Styling */
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #f97316;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: #f97316;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #ea580c;
+        }
+
+        /* Layout Grid */
+        .sales-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 1024px) {
+            .sales-grid {
+                grid-template-columns: 2fr 3fr;
+            }
+        }
+
+        /* Suggestions Dropdown */
+        #medicineSuggestions {
             background: white;
-            border: 1px solid var(--gray-300);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
+            border: 1px solid #d1d5db;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             max-height: 200px;
             overflow-y: auto;
-            margin-top: 5px;
+            z-index: 50;
         }
+
         .suggestion-item {
             padding: 10px;
-            border-bottom: 1px solid var(--gray-200);
             cursor: pointer;
-            transition: var(--transition);
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.1s;
         }
+
         .suggestion-item:hover {
-            background: var(--gray-50);
+            background-color: #f3f4f6;
         }
-        .suggestion-item:last-child {
-            border-bottom: none;
+
+        /* Mobile specific adjustments for Navbar */
+        @media (max-width: 768px) {
+            .navbar .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 10px 0;
+                border-top: 1px solid #e5e7eb;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-link {
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                cursor: pointer;
+            }
         }
     </style>
 </head>
+
 <body>
-    <!-- Navigation -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" id="home-link">
-                <div class="logo-icon">💊</div>
-                <span class="brand-name">StockEasy</span></a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="nav-brand">
+                <div class="logo-icon text-2xl"><i class="fas fa-hand-holding-medical"></i></div>
+                <span class="brand-name">StockEasy</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="nav-menu hidden md:flex" id="nav-menu-desktop">
                 <a href="dashboard.html" class="nav-link">Dashboard</a>
-                <a href="add-medicine.html" class="nav-link">Add Medicine</a>
-                <a href="view-records.html" class="nav-link">View Records</a>
-                <a href="sales.html" class="nav-link">Sales</a>
+                <a href="stock.html" class="nav-link">Stock</a>
+                <a href="sales.html" class="nav-link text-accent-orange font-semibold">Sales</a>
                 <a href="reports.html" class="nav-link">Reports</a>
-                <a href="profile.html" class="nav-link">Profile</a>
-                <div class="nav-buttons">
-                    <button onclick="logout()" class="btn-secondary">Logout</button>
+                <a href="customer.html" class="nav-link">Customers</a>
+                <a href="payment.html" class="nav-link">Payment</a>
+            </div>
+
+            <!-- Auth/Profile Section -->
+            <div id="profile-section" class="relative">
+                <button id="profileBtn"
+                    class="bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors p-3 rounded-full"><i
+                        class="fas fa-user"></i></button>
+                <div id="profileDropdown"
+                    class="hidden absolute right-0 mt-2 bg-white rounded-lg shadow-xl min-w-[150px] z-50">
+                    <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 border-b">Profile</a>
+                    <button onclick="logout()"
+                        class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</button>
                 </div>
             </div>
-            <div class="mobile-menu-toggle" id="mobile-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-gray-700 text-2xl" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="nav-menu md:hidden" id="nav-menu-mobile">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="stock.html" class="nav-link">Stock</a>
+            <a href="sales.html" class="nav-link text-accent-orange font-semibold">Sales</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <a href="customer.html" class="nav-link">Customers</a>
+            <a href="payment.html" class="nav-link">Payment</a>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main style="padding-top: 100px;">
-        <div class="container">
-            <div class="dashboard-header">
-                <div>
-                    <h1 class="dashboard-title">Sales Management</h1>
-                    <p style="color: var(--gray-600);">Generate bills with FEFO (First Expiry First Out) system</p>
-                </div>
-            </div>
+    <!-- Main Content Area -->
+    <main class="container py-10">
 
-            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
-                <!-- Sales Form -->
-                <div class="feature-card">
-                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                        🛒 Create Sale
-                    </h3>
-                    
-                    <form id="salesForm">
-                        <div class="form-group">
-                            <label for="customerName" class="form-label">Customer Name</label>
-                            <input 
-                                type="text" 
-                                id="customerName" 
-                                class="form-input" 
-                                placeholder="Enter customer name"
-                                required
-                            >
-                        </div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">New Sale & FEFO Billing</h1>
 
-                        <div class="form-group">
-                            <label for="medicineSearch" class="form-label">Medicine Name</label>
-                            <div style="position: relative;">
-                                <input 
-                                    type="text" 
-                                    id="medicineSearch" 
-                                    class="form-input" 
-                                    placeholder="Search medicine..."
-                                    autocomplete="off"
-                                >
-                                <div id="medicineSuggestions" style="display: none; position: absolute; width: 100%; z-index: 1000;"></div>
-                            </div>
-                        </div>
+        <div class="sales-grid">
 
-                        <div style="background: rgba(255, 152, 0, 0.1); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1rem;">
-                            <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-orange);">FEFO Selection</h4>
-                            <p style="margin: 0; font-size: 0.9rem; color: var(--gray-600);">
-                                Batch: <span id="selectedBatch" style="font-weight: 600;">-</span> | 
-                                Unit Price: ₹<span id="unitPrice" style="font-weight: 600;">0</span>
-                            </p>
-                        </div>
+            <!-- Left Side: Add Item Form -->
+            <div class="sales-form-section bg-white p-6 rounded-xl shadow-lg h-fit lg:sticky lg:top-20">
+                <h2 class="text-xl font-semibold mb-5 text-gray-900 border-b pb-3">Add Item to Bill</h2>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                            <div class="form-group">
-                                <label for="quantity" class="form-label">Quantity</label>
-                                <input 
-                                    type="number" 
-                                    id="quantity" 
-                                    class="form-input" 
-                                    placeholder="Enter quantity"
-                                    min="1"
-                                    required
-                                >
-                            </div>
-
-                            <div class="form-group">
-                                <label for="discount" class="form-label">Discount (%)</label>
-                                <input 
-                                    type="number" 
-                                    id="discount" 
-                                    class="form-input" 
-                                    placeholder="Enter discount"
-                                    min="0"
-                                    max="100"
-                                    value="0"
-                                >
-                            </div>
-                        </div>
-
-                        <div style="background: var(--gray-50); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1.5rem;">
-                            <div style="display: flex; justify-content: between; align-items: center;">
-                                <span style="font-size: 1.25rem; font-weight: 600;">Total Amount: </span>
-                                <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-orange);">
-                                    ₹<span id="totalAmount">0.00</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="generateBill()" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
-                            📄 Generate Bill
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Quick Info -->
-                <div>
-                    <div class="feature-card" style="margin-bottom: 1.5rem;">
-                        <h4 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                            💡 FEFO System
-                        </h4>
-                        <p style="font-size: 0.9rem; color: var(--gray-600); line-height: 1.6;">
-                            Our system automatically suggests medicines with the earliest expiry date first, helping you reduce wastage and maintain fresh stock.
-                        </p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h4 style="margin-bottom: 1rem;">📊 Today's Sales</h4>
-                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray-600);">Total Sales:</span>
-                                <span style="font-weight: 600;">₹2,450</span>
-                            </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray-600);">Transactions:</span>
-                                <span style="font-weight: 600;">15</span>
-                            </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray-600);">Avg. Bill:</span>
-                                <span style="font-weight: 600;">₹163</span>
-                            </div>
+                <form id="addItemForm">
+                    <!-- Medicine Search -->
+                    <div class="form-group mb-4 relative">
+                        <label for="medicineSearch"><i class="fas fa-search mr-2 text-primary-indigo"></i> Search
+                            Medicine (FEFO Priority)</label>
+                        <input type="text" id="medicineSearch" placeholder="Start typing medicine name..."
+                            autocomplete="off">
+                        <div id="medicineSuggestions" class="absolute w-full mt-1 hidden" style="top: 100%;">
+                            <!-- Suggestions populated by script -->
                         </div>
                     </div>
-                </div>
+
+                    <!-- Batch and Expiry Info -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-3 bg-gray-100 rounded-lg">
+                            <label class="text-xs text-gray-600">Selected Batch:</label>
+                            <p id="selectedBatch" class="font-bold text-accent-orange truncate">N/A</p>
+                            <input type="hidden" id="selectedBatchInput" value="">
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg">
+                            <label class="text-xs text-gray-600">Expiry Date:</label>
+                            <p id="expiryDate" class="font-bold text-accent-orange">N/A</p>
+                            <input type="hidden" id="selectedExpiryInput" value="">
+                        </div>
+                    </div>
+
+                    <!-- Quantity, Discount, and Price -->
+                    <div class="grid grid-cols-3 gap-5 mb-6">
+                        <div class="form-group">
+                            <label for="quantity"><i class="fas fa-sort-numeric-up-alt mr-1"></i> Quantity</label>
+                            <input type="number" id="quantity" value="1" min="1">
+                            <p class="text-xs text-gray-600 mt-1">Stock: <span id="stockAvailable"
+                                    class="font-bold text-primary-indigo">0</span></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="discount"><i class="fas fa-percent mr-1"></i> Discount (%)</label>
+                            <input type="number" id="discount" value="0" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tags mr-1"></i> Unit Price (₹)</label>
+                            <p id="unitPriceDisplay" class="font-bold text-xl mt-1 text-primary-indigo">0.00</p>
+                            <input type="hidden" id="unitPrice" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Add to Bill Button -->
+                    <button type="submit" id="addItemBtn"
+                        class="btn-primary w-full py-3 text-lg transition-transform transform hover:scale-[1.01]">
+                        <i class="fas fa-cart-plus mr-2"></i> Add Item to Bill
+                    </button>
+                    <p id="error-message" class="text-error-color mt-3 hidden text-center font-medium"></p>
+                </form>
             </div>
 
-            <!-- Recent Transactions -->
-            <div class="feature-card" style="margin-top: 2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                    <h3 style="margin: 0;">Recent Transactions</h3>
-                    <button class="btn-secondary">View All</button>
-                </div>
-                
-                <div style="overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <thead>
-                            <tr style="background: var(--gray-50);">
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-200);">Time</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-200);">Customer</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-200);">Medicine</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-200);">Qty</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-200);">Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">2:30 PM</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Manik Guria</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Paracetamol 500mg</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">2</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">₹120</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">1:45 PM</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Rahul Narayan</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Cough Syrup</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">1</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">₹85</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">12:20 PM</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Swagata Das</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">Vitamin D3</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">1</td>
-                                <td style="padding: 12px; border-bottom: 1px solid var(--gray-200);">₹250</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <!-- Right Side: Current Bill/Cart -->
+            <div class="bill-cart-section">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-semibold mb-5 text-gray-900 border-b pb-3">Current Bill (<span
+                            id="itemCount">0</span> Items)</h2>
+
+                    <!-- Customer Input -->
+                    <div class="form-group mb-6">
+                        <label for="customerName"><i class="fas fa-user-tag mr-2 text-primary-indigo"></i> Customer Name
+                            (Optional)</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name">
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th
+                                        class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Item</th>
+                                    <th
+                                        class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Qty</th>
+                                    <th
+                                        class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Disc.</th>
+                                    <th
+                                        class="px-3 py-2 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Total (₹)</th>
+                                    <th class="px-3 py-2"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="billItemsTableBody" class="bg-white divide-y divide-gray-200">
+                                <tr id="emptyCartRow">
+                                    <td colspan="5" class="py-4 text-center text-gray-500">Add medicines using the form
+                                        on the left.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Totals and Finalize Button -->
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex justify-between items-center text-lg mb-2">
+                            <span class="text-gray-600">Subtotal:</span>
+                            <span id="subtotalDisplay" class="font-medium text-gray-800">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-lg mb-4">
+                            <span class="text-gray-600">Total Discount:</span>
+                            <span id="totalDiscountDisplay" class="font-medium text-red-500">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <p class="text-xl font-semibold text-gray-900">NET TOTAL PAYABLE:</p>
+                            <span id="grandTotalDisplay" class="text-3xl font-extrabold text-accent-orange">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="finalizeBillBtn"
+                        class="btn-primary w-full mt-6 py-4 text-xl disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        <i class="fas fa-receipt mr-2"></i> Finalize Sale & Print Bill
+                    </button>
+                    <p id="finalizeMessage" class="text-success-color mt-3 hidden text-center font-medium">Sale logged
+                        successfully!</p>
                 </div>
             </div>
         </div>
+
     </main>
 
     <!-- Footer -->
-    <footer class="footer" style="margin-top: 4rem;">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <div class="logo-icon">💊</div>
-                        <span class="brand-name">StockEasy</span>
-                    </div>
-                    <p class="footer-description">Making medicine stock management simple and efficient for pharmacy owners.</p>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <span class="brand-name" style="color: var(--white);">StockEasy</span>
                 </div>
-                <div class="footer-links">
-                    <div class="footer-section">
-                        <h4>Product</h4>
-                        <a href="dashboard.html">Dashboard</a>
-                        <a href="sales.html">Sales</a>
-                        <a href="reports.html">Reports</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Company</h4>
-                        <a href="index.html#about">About</a>
-                        <a href="#contact">Contact</a>
-                        <a href="#support">Support</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Legal</h4>
-                        <a href="#privacy">Privacy Policy</a>
-                        <a href="#terms">Terms of Service</a>
-                    </div>
+                <p class="footer-description">
+                    Streamlining medicine stock management for local pharmacy owners, minimizing wastage with FEFO
+                    alerts and providing clear business growth insights.
+                </p>
+                <div style="margin-top: 1rem; color: var(--gray-400);">
+                    <i class="fas fa-phone-alt"></i> +91 98765 43210 <br>
+                    <i class="fas fa-envelope"></i> support@stockeasy.in
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 StockEasy. All rights reserved.</p>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="stock.html">Stock Records</a>
+                    <a href="sales.html">Sales Billing</a>
+                    <a href="reports.html">Business Reports</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Support Center</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Vision</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
             </div>
+        </div>
+        <div class="container footer-bottom">
+            &copy; 2025 StockEasy. All rights reserved.
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // --- Firebase/Auth/Setup Mock (Required for runnable immersive) ---
+        const __app_id = 'stockeasy-app';
+        const __firebase_config = '{}';
+        const __initial_auth_token = 'mock-auth-token';
+
+        function logout() { console.log('Simulating logout...'); }
+        document.getElementById('profileBtn').addEventListener('click', () => {
+            document.getElementById('profileDropdown').classList.toggle('hidden');
+        });
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            document.getElementById('nav-menu-mobile').classList.toggle('active');
+        });
+        // --- END Mock Setup ---
+
+        // --- Core Application Logic (Replacing script.js) ---
+
+        // 1. MOCK DATA (FEFO & Stock)
+        const mockInventory = [
+            // Note: Data is pre-sorted by expiry for FEFO search function simplicity
+            { name: 'Amoxicillin 250mg', batch: 'AMX-001', expiry: '2024-12-15', stock: 10, price: 3.20 },
+            { name: 'Paracetamol 500mg', batch: 'P500-A', expiry: '2025-03-01', stock: 50, price: 1.50 },
+            { name: 'Vitamin C 1000mg', batch: 'VITC-01', expiry: '2025-05-10', stock: 200, price: 4.80 },
+            { name: 'Amoxicillin 250mg', batch: 'AMX-002', expiry: '2026-06-01', stock: 80, price: 3.20 },
+            { name: 'Paracetamol 500mg', batch: 'P500-B', expiry: '2026-11-20', stock: 120, price: 1.50 },
+        ];
+
+        let currentBillItems = [];
+        let selectedProduct = null;
+        let selectedBatchData = null;
+
+        // 2. DOM Elements
+        const medicineSearch = document.getElementById('medicineSearch');
+        const suggestionsDiv = document.getElementById('medicineSuggestions');
+        const quantityInput = document.getElementById('quantity');
+        const discountInput = document.getElementById('discount');
+        const addItemForm = document.getElementById('addItemForm');
+        const billItemsTableBody = document.getElementById('billItemsTableBody');
+        const grandTotalDisplay = document.getElementById('grandTotalDisplay');
+        const subtotalDisplay = document.getElementById('subtotalDisplay');
+        const totalDiscountDisplay = document.getElementById('totalDiscountDisplay');
+        const finalizeBtn = document.getElementById('finalizeBillBtn');
+        const emptyCartRow = document.getElementById('emptyCartRow');
+        const stockAvailableDisplay = document.getElementById('stockAvailable');
+        const unitPriceDisplay = document.getElementById('unitPriceDisplay');
+        const selectedBatchP = document.getElementById('selectedBatch');
+        const expiryDateP = document.getElementById('expiryDate');
+        const errorMsg = document.getElementById('error-message');
+        const itemCountSpan = document.getElementById('itemCount');
+        const finalizeMessage = document.getElementById('finalizeMessage');
+
+
+        // 3. Helper Functions
+
+        /** Resets the Item form fields and variables after adding an item */
+        function resetItemForm() {
+            medicineSearch.value = '';
+            quantityInput.value = 1;
+            discountInput.value = 0;
+            selectedProduct = null;
+            selectedBatchData = null;
+            stockAvailableDisplay.textContent = '0';
+            unitPriceDisplay.textContent = '0.00';
+            selectedBatchP.textContent = 'N/A';
+            expiryDateP.textContent = 'N/A';
+            errorMsg.classList.add('hidden');
+        }
+
+        /** Formats a number to a currency string */
+        function formatCurrency(amount) {
+            return `₹${(amount || 0).toFixed(2)}`;
+        }
+
+        /** Calculates the total for a single line item */
+        function calculateLineTotal(item) {
+            const baseTotal = item.price * item.quantity;
+            const discountAmount = baseTotal * (item.discount / 100);
+            return baseTotal - discountAmount;
+        }
+
+        /** Calculates the entire bill's totals and updates the UI */
+        function updateBillTotals() {
+            let subtotal = 0;
+            let totalDiscount = 0;
+
+            currentBillItems.forEach(item => {
+                const baseTotal = item.price * item.quantity;
+                subtotal += baseTotal;
+                totalDiscount += baseTotal * (item.discount / 100);
+            });
+
+            const grandTotal = subtotal - totalDiscount;
+
+            subtotalDisplay.textContent = formatCurrency(subtotal);
+            totalDiscountDisplay.textContent = formatCurrency(totalDiscount);
+            grandTotalDisplay.textContent = formatCurrency(grandTotal);
+            itemCountSpan.textContent = currentBillItems.length;
+
+            // Enable/Disable finalize button
+            if (currentBillItems.length > 0) {
+                finalizeBtn.disabled = false;
+                emptyCartRow.classList.add('hidden');
+            } else {
+                finalizeBtn.disabled = true;
+                emptyCartRow.classList.remove('hidden');
+            }
+        }
+
+        /** Renders the current list of items in the cart table */
+        function renderBillItems() {
+            billItemsTableBody.innerHTML = '';
+
+            if (currentBillItems.length === 0) {
+                billItemsTableBody.appendChild(emptyCartRow);
+            }
+
+            currentBillItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 transition-colors';
+
+                const lineTotal = calculateLineTotal(item);
+                const discountAmount = (item.price * item.quantity) * (item.discount / 100);
+
+                row.innerHTML = `
+                    <td class="px-3 py-2 whitespace-nowrap">
+                        <p class="font-medium text-gray-900 truncate">${item.name}</p>
+                        <p class="text-xs text-gray-500">${item.batch} (Exp: ${item.expiry})</p>
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-700">${item.quantity}</td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm text-red-500">-₹${discountAmount.toFixed(2)} (${item.discount}%)</td>
+                    <td class="px-3 py-2 whitespace-nowrap text-right font-bold text-gray-800">${formatCurrency(lineTotal)}</td>
+                    <td class="px-3 py-2 whitespace-nowrap text-right text-sm">
+                        <button onclick="removeItem(${index})" class="text-error-color hover:text-red-700 transition-colors">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
+                `;
+                billItemsTableBody.appendChild(row);
+            });
+
+            updateBillTotals();
+        }
+
+        // Expose to global scope for button click in renderBillItems
+        window.removeItem = (index) => {
+            currentBillItems.splice(index, 1);
+            renderBillItems();
+        };
+
+
+        // 4. Event Handlers and Core Logic
+
+        // --- Search and Suggestion Logic (FEFO) ---
+        medicineSearch.addEventListener('input', () => {
+            const query = medicineSearch.value.toLowerCase();
+            suggestionsDiv.innerHTML = '';
+
+            if (query.length < 2) {
+                suggestionsDiv.classList.add('hidden');
+                return;
+            }
+
+            // Group inventory by medicine name
+            const products = mockInventory.reduce((acc, item) => {
+                if (!acc[item.name]) {
+                    acc[item.name] = [];
+                }
+                acc[item.name].push(item);
+                return acc;
+            }, {});
+
+            const matchedProducts = Object.keys(products).filter(name => name.toLowerCase().includes(query));
+
+            if (matchedProducts.length === 0) {
+                suggestionsDiv.classList.add('hidden');
+                return;
+            }
+
+            matchedProducts.forEach(name => {
+                // Find the FEFO batch (earliest expiry) for display
+                const batches = products[name].sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
+                const fefoBatch = batches[0];
+                const totalStock = batches.reduce((sum, b) => sum + b.stock, 0);
+
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = `
+                    <p class="font-semibold text-gray-800">${name}</p>
+                    <p class="text-xs text-gray-500">FEFO Batch: ${fefoBatch.batch} | Expires: ${fefoBatch.expiry} | Total Stock: ${totalStock}</p>
+                `;
+
+                // Attach all batch data to the element for selection
+                div.onclick = () => selectProduct(name, fefoBatch, products[name]);
+                suggestionsDiv.appendChild(div);
+            });
+
+            suggestionsDiv.classList.remove('hidden');
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!suggestionsDiv.contains(e.target) && e.target !== medicineSearch) {
+                suggestionsDiv.classList.add('hidden');
+            }
+        });
+
+        /** Populates the form fields after a product suggestion is selected (FEFO batch used) */
+        function selectProduct(name, fefoBatch, allBatches) {
+            selectedProduct = name;
+            selectedBatchData = fefoBatch; // The specific FEFO batch selected
+
+            medicineSearch.value = name;
+            suggestionsDiv.classList.add('hidden');
+
+            // Update info fields
+            stockAvailableDisplay.textContent = fefoBatch.stock;
+            unitPriceDisplay.textContent = formatCurrency(fefoBatch.price);
+            document.getElementById('unitPrice').value = fefoBatch.price;
+            selectedBatchP.textContent = `${fefoBatch.batch}`;
+            expiryDateP.textContent = fefoBatch.expiry;
+
+            quantityInput.max = fefoBatch.stock;
+            quantityInput.value = Math.min(1, fefoBatch.stock); // Set default to 1 or available stock
+
+            errorMsg.classList.add('hidden');
+        }
+
+        // --- Calculation Update (Input Change) ---
+        [quantityInput, discountInput].forEach(input => {
+            input.addEventListener('input', () => {
+                const qty = parseInt(quantityInput.value);
+                const stock = parseInt(stockAvailableDisplay.textContent);
+
+                // Input validation (to prevent negative numbers or quantities > stock)
+                if (qty > stock) {
+                    quantityInput.value = stock;
+                    errorMsg.textContent = `Quantity cannot exceed available stock (${stock}).`;
+                    errorMsg.classList.remove('hidden');
+                } else if (qty < 1) {
+                    quantityInput.value = 1;
+                    errorMsg.classList.remove('hidden');
+                } else {
+                    errorMsg.classList.add('hidden');
+                }
+            });
+        });
+
+        // --- Add Item to Bill (Form Submission) ---
+        addItemForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            errorMsg.classList.add('hidden');
+
+            if (!selectedBatchData) {
+                errorMsg.textContent = 'Please search for and select a medicine.';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            const quantity = parseInt(quantityInput.value);
+            const discount = parseFloat(discountInput.value);
+            const price = parseFloat(document.getElementById('unitPrice').value);
+            const stock = parseInt(stockAvailableDisplay.textContent);
+
+            if (quantity <= 0 || quantity > stock) {
+                errorMsg.textContent = `Invalid quantity. Must be between 1 and ${stock}.`;
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Check if item already exists in cart with same batch
+            const existingIndex = currentBillItems.findIndex(item =>
+                item.name === selectedProduct && item.batch === selectedBatchData.batch
+            );
+
+            if (existingIndex > -1) {
+                // If exists, update quantity
+                currentBillItems[existingIndex].quantity += quantity;
+                // Simple update: recalculate stock in memory (for display purposes only)
+                // In a real app, this would deduct from DB stock.
+                currentBillItems[existingIndex].stock -= quantity;
+                console.log(`Updated quantity for ${selectedProduct}. New total: ${currentBillItems[existingIndex].quantity}`);
+            } else {
+                // Add new item
+                const newItem = {
+                    name: selectedProduct,
+                    batch: selectedBatchData.batch,
+                    expiry: selectedBatchData.expiry,
+                    price: price,
+                    quantity: quantity,
+                    discount: discount,
+                    stock: selectedBatchData.stock // Store original stock for reference
+                };
+                currentBillItems.push(newItem);
+                console.log(`Added new item: ${selectedProduct}`);
+            }
+
+            renderBillItems();
+            resetItemForm();
+        });
+
+        // --- Finalize Sale ---
+        finalizeBtn.addEventListener('click', () => {
+            if (currentBillItems.length === 0) return;
+
+            const customerName = document.getElementById('customerName').value || 'Walk-in Customer';
+            const grandTotal = currentBillItems.reduce((sum, item) => sum + calculateLineTotal(item), 0);
+
+            console.log(`--- Finalizing Sale ---`);
+            console.log(`Customer: ${customerName}`);
+            console.log(`Items:`, currentBillItems);
+            console.log(`Total Payable: ${formatCurrency(grandTotal)}`);
+            console.log(`Sale successfully logged and inventory updated (simulated).`);
+
+            // Simulate printing bill and logging sale
+            finalizeBtn.disabled = true;
+            finalizeMessage.classList.remove('hidden');
+
+            setTimeout(() => {
+                currentBillItems = [];
+                renderBillItems();
+                document.getElementById('customerName').value = '';
+                finalizeMessage.classList.add('hidden');
+                finalizeBtn.disabled = false;
+
+                // Simulating bill print window
+                alert(`--- BILL PRINTED ---\nCustomer: ${customerName}\nItems: ${currentBillItems.length}\nTOTAL: ${formatCurrency(grandTotal)}\nThank you!`);
+            }, 2000);
+        });
+
+        // Initial setup
+        renderBillItems();
+    </script>
 </body>
+
 </html>

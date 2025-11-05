@@ -1,37 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockEasy - Medicine Stock Management Made Simple</title>
-    <meta name="description" content="Streamline your pharmacy inventory with FEFO notifications, expiry alerts, and business insights. Perfect for local medicine shop owners.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>StockEasy | Medicine Stock Management for Shop Owners</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <!-- Navigation -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" id="home-link">
-                <div class="logo-icon">💊</div>
-                <span class="brand-name">StockEasy</span></a>
-            </div>
+            <a href="index.html" class="nav-brand">
+                <div class="logo-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                <span class="brand-name">StockEasy</span>
+            </a>
             <div class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link">Home</a>
                 <a href="#features" class="nav-link">Features</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="stock.html" class="nav-link">Stock</a>
-                <a href="#" class="nav-link">Customer</a>
-                <a href="payment.html" class="nav-link">Payment</a>
-                <a href="reports.html" class="nav-link">Reports</a>
-                <a href="sales.html" class="nav-link">Sales</a>
-                <a href="profile.html" class="nav-link">Profile</a>
-                <div class="nav-buttons">
-                    <a href="login.html" class="btn-secondary">Login</a>
-                    <a href="register.html" class="btn-primary">Register</a>
+                <a href="#usp" class="nav-link">USP</a>
+            </div>
+            <!-- Auth Buttons / Profile Section (Handled by JS) -->
+            <div class="nav-buttons" id="auth-buttons" style="display: flex;">
+                <a href="login.html" class="btn-secondary">Login</a>
+                <a href="register.html" class="btn-primary">Register Shop</a>
+            </div>
+            <!-- Profile Icon with Dropdown -->
+            <div id="profile-section" style="position: relative; display: none;">
+                <button id="profileBtn" class="btn-secondary" style="padding: 10px 15px; border-radius: 50%;"><i
+                        class="fas fa-user"></i></button>
+                <div id="profileDropdown"
+                    style="display: none; position: absolute; right: 0; top: 50px; background: white; box-shadow: var(--shadow-lg); border-radius: var(--border-radius); min-width: 150px; z-index: 100;">
+                    <a href="profile.html" class="nav-link"
+                        style="display: block; padding: 10px; border-bottom: 1px solid var(--gray-200);">Profile</a>
+                    <a href="dashboard.html" class="nav-link"
+                        style="display: block; padding: 10px; border-bottom: 1px solid var(--gray-200);">Dashboard</a>
+                    <button onclick="logout()"
+                        style="width: 100%; text-align: left; padding: 10px; background: none; border: none; cursor: pointer; color: var(--gray-700);">Logout</button>
                 </div>
             </div>
             <div class="mobile-menu-toggle" id="mobile-toggle">
@@ -43,160 +52,139 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section">
+    <header class="hero"
+        style="background: linear-gradient(135deg, var(--primary-orange) 0%, #ff7043 100%); color: white; padding: 80px 0; text-align: center;">
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">Welcome to StockEasy</h1>
-                    <h2 class="hero-subtitle">Medicine Stock Management Made Simple</h2>
-                    <p class="hero-description">
-                        Streamline your pharmacy inventory with FEFO notifications, expiry alerts, and business insights. 
-                        Perfect for local medicine shop owners.
+            <h1 style="font-size: 3rem; margin-bottom: 20px; font-weight: 800;">
+                StockEasy: Smart Stock Management for Local Pharmacies
+            </h1>
+            <p
+                style="font-size: 1.25rem; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto; opacity: 0.9;">
+                Minimize waste, maximize profit. The low-cost software solution built for shop owners to manage stock,
+                sales, and reports easily.
+            </p>
+            <a href="register.html" class="btn-secondary"
+                style="background: var(--white); color: var(--primary-orange); font-size: 1.1rem; padding: 12px 30px;">
+                Start Your 30-Day Free Trial
+            </a>
+        </div>
+    </header>
+
+    <!-- USP Section -->
+    <section id="usp" class="section" style="padding: 60px 0; text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Our Unique Selling Proposition (USP)</h2>
+            <div class="usp-card"
+                style="background: var(--white); padding: 40px; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); max-width: 900px; margin: 0 auto; border-top: 5px solid var(--primary-blue);">
+                <p style="font-size: 1.5rem; font-weight: 600; color: var(--gray-900);">
+                    StockEasy is designed to streamline medicine stock management for shop owners, focusing on
+                    minimizing wastage and improving business efficiency.
+                </p>
+                <p style="margin-top: 15px; color: var(--primary-orange);">
+                    Built specifically for local shops with high-cost software limitations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="section" style="padding: 60px 0; background-color: var(--gray-200);">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="dashboard-grid">
+                <!-- Feature 1: FEFO Notification -->
+                <div class="stat-card-dashboard" style="border-left-color: var(--success-color);">
+                    <div class="stat-value" style="color: var(--success-color);"><i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-title">FEFO Sales Priority</div>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">
+                        **First-Expiry-First-Out (FEFO) Notification**: The app guides you to prioritize the sale of the
+                        earliest expiring stock first, drastically reducing inventory wastage.
                     </p>
-                    <div class="hero-buttons">
-                        <a href="register.html" class="btn-primary btn-large">Get Started</a>
-                        <a href="#features" class="btn-secondary btn-large">Learn More</a>
-                    </div>
                 </div>
-                <div class="hero-image">
-                    <div class="hero-illustration">
-                        <div class="medicine-box">
-                            <img src="hero-medical.png" alt="medical Image" id="hero-medical">
-                            <!-- <div class="box-top"></div>
-                            <div class="box-front">
-                                <div class="box-label">📋</div>
-                                <div class="box-text">StockEasy</div>
-                                
-                            </div> -->
-                        </div>
-                        <!-- <div class="floating-pills">
-                            <div class="pill pill-1">💊</div>
-                            <div class="pill pill-2">💊</div>
-                            <div class="pill pill-3">💊</div>
-                        </div> -->
-                    </div>
+                <!-- Feature 2: Expired Medicine Alerts -->
+                <div class="stat-card-dashboard" style="border-left-color: var(--error-color);">
+                    <div class="stat-value" style="color: var(--error-color);"><i class="fas fa-bell"></i></div>
+                    <div class="stat-title">Expired Medicine Alerts</div>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">
+                        Receive timely alerts for medicines that have expired or are nearing expiration, ensuring you
+                        can return stock to the manufacturer promptly.
+                    </p>
+                </div>
+                <!-- Feature 3: Business Growth Insights -->
+                <div class="stat-card-dashboard" style="border-left-color: var(--primary-blue);">
+                    <div class="stat-value" style="color: var(--primary-blue);"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-title">Business Growth Insights</div>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">
+                        Track stock expiration, sales, and customer activity to gain a clear, visual vision of your
+                        business growth and make smart inventory decisions.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features-section">
+    <!-- Call to Action -->
+    <section class="section cta" style="padding: 60px 0; text-align: center;">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Powerful Features for Your Pharmacy</h2>
-                <p class="section-description">Everything you need to manage your medicine stock efficiently</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🔔</div>
-                    <h3 class="feature-title">FEFO Notifications</h3>
-                    <p class="feature-description">First Expiry First Out system ensures optimal stock rotation and minimizes wastage.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚠️</div>
-                    <h3 class="feature-title">Expiry Alerts</h3>
-                    <p class="feature-description">Get timely notifications about medicines approaching expiry dates.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3 class="feature-title">Business Growth Insights</h3>
-                    <p class="feature-description">Detailed analytics and reports to help grow your pharmacy business.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3 class="feature-title">Sales & Customer Management</h3>
-                    <p class="feature-description">Manage sales, customers, and generate bills with ease.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2 class="section-title">Why StockEasy?</h2>
-                    <div class="about-item">
-                        <h3>🎯 Our Mission</h3>
-                        <p>To minimize medicine wastage and improve pharmacy efficiency through smart inventory management.</p>
-                    </div>
-                    <!-- <div class="about-item">
-                        <h3>💡 Technologies Used</h3>
-                        <p>Built with modern web technologies: HTML5, CSS3, and JavaScript for a fast, reliable experience.</p>
-                    </div> -->
-                    <div class="about-item">
-                        <h3>🚀 Unique Selling Point</h3>
-                        <p>FEFO-based inventory system that reduces wastage by up to 40% and increases profitability.</p>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Happy Pharmacies</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">40%</div>
-                        <div class="stat-label">Wastage Reduction</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Support Available</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Transform Your Pharmacy?</h2>
-                <p class="cta-description">Join hundreds of pharmacy owners who trust StockEasy for their inventory management.</p>
-                <a href="register.html" class="btn-primary btn-large">Start Free Trial</a>
-            </div>
+            <h2 style="font-size: 2rem; color: var(--gray-900); margin-bottom: 15px;">Ready to Simplify Your Stock
+                Management?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Join shop owners who are already reducing waste and
+                improving efficiency.</p>
+            <a href="register.html" class="btn-primary"
+                style="font-size: 1.2rem; padding: 15px 40px; border-radius: 50px;">
+                Register Your Shop Today!
+            </a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <div class="logo-icon">💊</div>
-                        <span class="brand-name">StockEasy</span>
-                    </div>
-                    <p class="footer-description">Making medicine stock management simple and efficient for pharmacy owners.</p>
+        <div class="container footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <span class="brand-name" style="color: var(--white);">StockEasy</span>
                 </div>
-                <div class="footer-links">
-                    <div class="footer-section">
-                        <h4>Product</h4>
-                        <a href="#features">Features</a>
-                        <a href="dashboard.html">Dashboard</a>
-                        <a href="reports.html">Reports</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Company</h4>
-                        <a href="#about">About</a>
-                        <a href="#contact">Contact</a>
-                        <a href="#support">Support</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Legal</h4>
-                        <a href="#privacy">Privacy Policy</a>
-                        <a href="#terms">Terms of Service</a>
-                    </div>
+                <p class="footer-description">
+                    Streamlining medicine stock management for local pharmacy owners, minimizing wastage with FEFO
+                    alerts and providing clear business growth insights.
+                </p>
+                <div style="margin-top: 1rem; color: var(--gray-400);">
+                    <i class="fas fa-phone-alt"></i> +91 98765 43210 <br>
+                    <i class="fas fa-envelope"></i> support@stockeasy.in
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 StockEasy. All rights reserved.</p>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="stock.html">Stock Records</a>
+                    <a href="sales.html">Sales Billing</a>
+                    <a href="reports.html">Business Reports</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Support Center</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Vision</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
             </div>
+        </div>
+        <div class="container footer-bottom">
+            &copy; 2025 StockEasy. All rights reserved.
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
+
 </html>

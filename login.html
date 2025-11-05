@@ -1,32 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - StockEasy</title>
-    <meta name="description" content="Login to your StockEasy account to manage your pharmacy inventory">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Login | StockEasy</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
+
 <body>
-    <!-- Navigation -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="container">
-            <div class="nav-brand">
-                <div class="logo-icon">💊</div>
+            <a href="index.html" class="nav-brand">
+                <div class="logo-icon"><i class="fas fa-hand-holding-medical"></i></div>
                 <span class="brand-name">StockEasy</span>
-            </div>
+            </a>
             <div class="nav-menu" id="nav-menu">
-                <a href="index.html" class="nav-link">Home</a>
                 <a href="index.html#features" class="nav-link">Features</a>
-                <a href="index.html#about" class="nav-link">About</a>
-                <div class="nav-buttons">
-                    <a href="login.html" class="btn-secondary">Login</a>
-                    <a href="register.html" class="btn-primary">Register</a>
-                </div>
+                <a href="register.html" class="nav-link">Register Shop</a>
             </div>
+            <div class="nav-buttons" id="auth-buttons" style="display: flex;">
+                <a href="login.html" class="btn-secondary" style="background-color: var(--gray-200);">Login</a>
+                <a href="register.html" class="btn-primary">Register Shop</a>
+            </div>
+            <div id="profile-section" style="display: none;"></div>
             <div class="mobile-menu-toggle" id="mobile-toggle">
                 <span></span>
                 <span></span>
@@ -35,108 +34,79 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main>
-        <div class="form-container">
-            <div class="form-header">
-                <div class="nav-brand" style="justify-content: center; margin-bottom: 1rem;">
-                    <div class="logo-icon">💊</div>
-                    <span class="brand-name">StockEasy</span>
-                </div>
-                <h1>Welcome Back</h1>
-                <p style="color: var(--gray-600); margin-bottom: 0;">Now it is very easy to maintain stock.<br>Save your time and enjoy the day.</p>
-            </div>
-
+    <!-- Login Form Area -->
+    <main class="container" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="form-card">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 25px;">Shop Owner Login</h2>
             <form id="loginForm">
                 <div class="form-group">
-                    <label for="email" class="form-label">Email ID</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        class="form-input" 
-                        placeholder="Enter your email"
-                        required
-                    >
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" required placeholder="Enter your registered email">
                 </div>
-
                 <div class="form-group">
-                    <label for="password" class="form-label">Password</label>
-                    <div style="position: relative;">
-                        <input 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            class="form-input" 
-                            placeholder="Enter your password"
-                            required
-                        >
-                        <button 
-                            type="button" 
-                            onclick="togglePassword()" 
-                            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--gray-500);"
-                        >
-                        </button>
-                    </div>
+                    <label for="password"><i class="fas fa-lock"></i> Password (bcrypt hashed)</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
                 </div>
-
-                <button type="submit" class="btn-primary form-submit">
-                    SIGN IN
-                </button>
-
-                <div class="form-links">
-                    <a href="">Forgot Password?</a>
-                    <span style="margin: 0 10px; color: var(--gray-400);">|</span>
-                    <a href="register.html">Create new account</a>
-                </div>
+                <button type="submit" class="btn-primary form-submit" style="width: 100%; margin-top: 10px;">Login
+                    Securely</button>
             </form>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#" class="nav-link" style="color: var(--primary-blue);">Forgot Password?</a>
+            </div>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.95rem;">
+                Don't have an account? <a href="register.html"
+                    style="color: var(--primary-orange); font-weight: 600;">Register Shop Now</a>
+            </p>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <div class="logo-icon">💊</div>
-                        <span class="brand-name">StockEasy</span>
-                    </div>
-                    <p class="footer-description">Making medicine stock management simple and efficient for pharmacy owners.</p>
+    <<footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <span class="brand-name" style="color: var(--white);">StockEasy</span>
                 </div>
-                <div class="footer-links">
-                    <div class="footer-section">
-                        <h4>Product</h4>
-                        <a href="index.html#features">Features</a>
-                        <a href="dashboard.html">Dashboard</a>
-                        <a href="reports.html">Reports</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Company</h4>
-                        <a href="index.html#about">About</a>
-                        <a href="#contact">Contact</a>
-                        <a href="#support">Support</a>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Legal</h4>
-                        <a href="#privacy">Privacy Policy</a>
-                        <a href="#terms">Terms of Service</a>
-                    </div>
+                <p class="footer-description">
+                    Streamlining medicine stock management for local pharmacy owners, minimizing wastage with FEFO
+                    alerts and providing clear business growth insights.
+                </p>
+                <div style="margin-top: 1rem; color: var(--gray-400);">
+                    <i class="fas fa-phone-alt"></i> +91 98765 43210 <br>
+                    <i class="fas fa-envelope"></i> support@stockeasy.in
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 StockEasy. All rights reserved.</p>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="stock.html">Stock Records</a>
+                    <a href="sales.html">Sales Billing</a>
+                    <a href="reports.html">Business Reports</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Support Center</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Vision</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
             </div>
         </div>
-    </footer>
+        <div class="container footer-bottom">
+            &copy; 2025 StockEasy. All rights reserved.
+        </div>
+        </footer>
 
-    <script>
-        function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-        }
-    </script>
-    <script src="script.js"></script>
+        <script src="script.js"></script>
 </body>
+
 </html>

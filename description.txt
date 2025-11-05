@@ -1,0 +1,137 @@
+About Project Technologies It is a medicine stock manngement application that is developed using HTML5, CSS3 and JS for the frontend development, and also Java and JDBC for server side manngement and for backend we have used MySQL.
+
+Why this Application? We have created this software for the benifits of the local medichine shop owners whose monthly turnover is not more to purchase a high paid software and it guides them to maintain stock, to maintain coustomer, to check the sales and different types of reports regarding sales that will provide the owner a clear vision regarding his business growth.
+
+What is the USP (Unique Selling Point)? The StockEasy app is designed to streamline medicine stock manngement for shop owners, focusing on minimizing wastage and improving business efficiency.
+
+Key Features:
+
+First-Expiry-First-Out (FEFO) Notification:
+
+When a medicine is sold, the app will notify the shop owner to prioritize the sale of the earliest purchased stock first, ensuring that the older medicines are sold before they expire.
+
+For example, if medicine "XYZ" was purchased in January 2022 and is set to expire in September 2023, the StockEasy app will alert the shop owner to clear the January stock first.
+
+Expired Medicine Alerts:
+
+The app will notify the shop owner of medicines that have expired or are close to expiration, prompting them to return expired stock to the manufacturer.
+
+This helps avoid wastage and ensures only valid stock is sold.
+
+Business Growth Insights:
+
+By keeping track of stock expiration and sales, the shop owner gains a clear vision of their business growth, making inventory management more efficient.
+
+What are the roles?
+
+Medicine shop owners who will create accounts, manage stocks, and check sales reports.
+
+Admins who control those med shop owners check the shop owner's identity and maintain the sales of the applications to Medicine Shop Owners.
+
+Process of the Application: Login/Registration (Med Shop Owners)
+
+Registration:
+
+A new user (shop owner) registers with their shop details, Government ID, and other relevant information.
+
+After registration, the admin verifies the user's account.
+
+Account Verification:
+
+The admin reviews the submitted shop and government ID details.
+
+Upon successful verification, the shop owner can log in.
+
+Login:
+
+After verification, the shop owner logs in using their registered credentials.
+
+There's an option to reset the password if forgotten. The password reset process will utilize the bcrypt algorithm for secure hashing.
+
+Profile Management:
+
+The shop owner can view their account details, including shop information, government ID, and contact details.
+
+They can modify their contact number and choose to delete their account if needed.
+
+Stock Management (Med Shop Owners)
+
+Add New Medicines:
+
+In the stock section under "Records", the shop owner can add new medicines with the following details:
+
+Medicine name
+
+Manufacturer name
+
+Manufacturing date
+
+Buying cost
+
+Discount cost
+
+Selling price
+
+Date of entry
+
+Expiration date
+
+Any other relevant information
+
+View and Modify Medicine Records:
+
+In the "View Records" section, shop owners can view all added medicines, check the details, and make modifications as necessary.
+
+Sales Section:
+
+Shop owners can input the name of a medicine that needs to be sold.
+
+The app will suggest which batch of stock should be cleared based on expiration dates (FEFO system).
+
+The app will also prepare a bill for the customer.
+
+Customer Management
+
+In the customer section, shop owners can check their sales reports reported by:
+
+6 months
+
+3 months
+
+Current month
+
+Current week
+
+Payment Management
+
+The app offers a 30-day free trial.
+
+After the trial, shop owners must upgrade to a paid plan via the payment section.
+
+Reports Section
+
+In this section, shop owners can access different types of reports, including:
+
+Total sales on a yearly, monthly, and weekly basis.
+
+Customer-wise total sales.
+
+Medicine-wise total sales.
+
+Manufacturer-wise total sales.
+
+Log Out
+
+The shop owner has the option to log out securely after finishing their session.
+
+Admin Panel
+
+Account Verification:
+
+Admins can approve or reject shop owners after successful verification of their shop and government ID details.
+
+Manage Shop Owners:
+
+Admins can check the total sales generated from the shop owners' subscription payments.
+
+Admins can reject applications if they find any issues with the submitted details.
